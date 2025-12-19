@@ -2,7 +2,7 @@
 
 A simple REST API developed with Spring Boot to study CRUD operations and good REST practices.
 
-## Tecnologias
+## Technologies
 - Java 17
 - Spring Boot
 - Maven
@@ -14,6 +14,6 @@ A simple REST API developed with Spring Boot to study CRUD operations and good R
 - PUT /users/{id}
 - DELETE /users/{id}
 
-## Como rodar
+## How to run
 ```bash
 ./mvnw spring-boot:run
