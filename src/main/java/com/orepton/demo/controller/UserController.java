@@ -5,7 +5,6 @@ import com.orepton.demo.dto.UserResponse;
 import com.orepton.demo.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
@@ -21,8 +20,9 @@ public class UserController {
     // CREATE
     @PostMapping
     public ResponseEntity<UserResponse> create(@RequestBody UserRequest request) {
-        UserResponse user = service.create(request);
-        return ResponseEntity.status(201).body(user);
+        return ResponseEntity
+                .status(201)
+                .body(service.create(request));
     }
 
     // READ ALL
@@ -34,9 +34,7 @@ public class UserController {
     // READ BY ID
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> findById(@PathVariable Long id) {
-        UserResponse user = service.findById(id);
-        if (user == null) return ResponseEntity.notFound().build();
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok(service.findById(id));
     }
 
     // UPDATE
@@ -45,16 +43,13 @@ public class UserController {
             @PathVariable Long id,
             @RequestBody UserRequest request
     ) {
-        UserResponse updated = service.update(id, request);
-        if (updated == null) return ResponseEntity.notFound().build();
-        return ResponseEntity.ok(updated);
+        return ResponseEntity.ok(service.update(id, request));
     }
 
     // DELETE
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        boolean deleted = service.delete(id);
-        if (!deleted) return ResponseEntity.notFound().build();
+        service.delete(id);
         return ResponseEntity.noContent().build();
     }
 }
