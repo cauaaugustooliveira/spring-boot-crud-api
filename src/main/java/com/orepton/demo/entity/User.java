@@ -13,6 +13,10 @@ public class User {
     private String name;
     private int age;
 
+    public Long getId() {
+        return id;
+    }
+
     public String getName() {
         return name;
     }
